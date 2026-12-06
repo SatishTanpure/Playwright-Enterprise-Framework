@@ -17,6 +17,15 @@ pipeline {
     }
 
     stages {
+stage('Checkout Selected Branch') {
+    steps {
+        echo "Selected Git Branch: ${params.GIT_BRANCH}"
+
+        git branch: params.GIT_BRANCH,
+            url: 'https://github.com/SatishTanpure/Playwright-Enterprise-Framework.git'
+    }
+}
+
         stage('Environment Check') {
             steps {
                 echo 'Checking execution environment...'
@@ -79,7 +88,7 @@ pipeline {
                 alwaysLinkToLastBuild: true,
                 allowMissing: false
             ])
-
+            echo "CLICK HERE TO VIEW PLAYWRIGHT HTML REPORT: ${env.BUILD_URL}artifact/playwright-report/index.html"
             echo 'Parameterized pipeline execution completed'
         }
     }
