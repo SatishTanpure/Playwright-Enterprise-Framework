@@ -1,0 +1,27 @@
+{
+  "name": "playwright-enterprise-framework",
+  "version": "1.0.0",
+  "description": "Enterprise Playwright UI and API Automation Framework",
+  "keywords": [
+    "playwright",
+    "typescript",
+    "automation",
+    "ui",
+    "api",
+    "git",
+    "github",
+    "ci-cd",
+    "pom"
+  ],
+  "license": "ISC",
+  "author": "Satish Tanpure",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {},
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "dotenv": "^18.0.10",
+    "typescript": "^7.0.2"
+  }
+}
