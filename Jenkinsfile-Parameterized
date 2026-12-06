@@ -1,18 +1,22 @@
-pipeline{
+
+pipeline {
     agent any
-    parameters{
+
+    parameters {
         choice(
-            name: 'BROWSER'
-            choices:['chromium','firefox','webkit']
-            description:'Select browser for Playwright execution'
+            name: 'BROWSER',
+            choices: ['chromium', 'firefox', 'webkit'],
+            description: 'Select browser for Playwright execution'
         )
+
         choice(
-            name:'TEST_TAG'
-            choice:['@smoke', '@regression']
+            name: 'TEST_TAG',
+            choices: ['@smoke', '@regression'],
             description: 'Select test suite to execute'
         )
     }
-    stages{
+
+    stages {
         stage('Environment Check') {
             steps {
                 echo 'Checking execution environment...'
@@ -50,20 +54,23 @@ pipeline{
                 }
             }
         }
-
     }
-    post{
-        success{
+
+    post {
+        success {
             echo 'SUCCESS: Parameterized Playwright tests passed'
         }
-        failure{
-             echo 'FAILURE: Parameterized Playwright tests failed'
+
+        failure {
+            echo 'FAILURE: Parameterized Playwright tests failed'
         }
-        always{
-        archiveArtifacts(
+
+        always {
+            archiveArtifacts(
                 artifacts: 'playwright-report/**, test-results/**',
                 allowEmptyArchive: true
             )
+
             publishHTML([
                 reportDir: 'playwright-report',
                 reportFiles: 'index.html',
@@ -72,8 +79,8 @@ pipeline{
                 alwaysLinkToLastBuild: true,
                 allowMissing: false
             ])
+
             echo 'Parameterized pipeline execution completed'
         }
     }
-
 }
