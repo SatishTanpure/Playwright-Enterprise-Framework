@@ -1,0 +1,79 @@
+pipeline{
+    agent any
+    parameters{
+        choice(
+            name: 'BROWSER'
+            choices:['chromium','firefox','webkit']
+            description:'Select browser for Playwright execution'
+        )
+        choice(
+            name:'TEST_TAG'
+            choice:['@smoke', '@regression']
+            description: 'Select test suite to execute'
+        )
+    }
+    stages{
+        stage('Environment Check') {
+            steps {
+                echo 'Checking execution environment...'
+                bat 'node --version'
+                bat 'npm --version'
+                bat 'git --version'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                echo 'Installing project dependencies...'
+                bat 'npm ci'
+                bat 'npx playwright install chromium firefox webkit'
+            }
+        }
+
+        stage('Execute Playwright Tests') {
+            steps {
+                echo "Selected Browser: ${params.BROWSER}"
+                echo "Selected Test Tag: ${params.TEST_TAG}"
+
+                withCredentials([usernamePassword(
+                    credentialsId: 'playwright-test-credentials',
+                    usernameVariable: 'TEST_USERNAME',
+                    passwordVariable: 'TEST_PASSWORD'
+                )]) {
+                    withEnv([
+                        'BASE_URL=https://satishtanpure.github.io/Playwright-Web-Elements-Lab/',
+                        "BROWSER=${params.BROWSER}",
+                        "TEST_TAG=${params.TEST_TAG}"
+                    ]) {
+                        bat 'npx playwright test --project=%BROWSER% --grep=%TEST_TAG%'
+                    }
+                }
+            }
+        }
+
+    }
+    post{
+        success{
+            echo 'SUCCESS: Parameterized Playwright tests passed'
+        }
+        failure{
+             echo 'FAILURE: Parameterized Playwright tests failed'
+        }
+        always{
+        archiveArtifacts(
+                artifacts: 'playwright-report/**, test-results/**',
+                allowEmptyArchive: true
+            )
+            publishHTML([
+                reportDir: 'playwright-report',
+                reportFiles: 'index.html',
+                reportName: 'Parameterized Playwright HTML Report',
+                keepAll: true,
+                alwaysLinkToLastBuild: true,
+                allowMissing: false
+            ])
+            echo 'Parameterized pipeline execution completed'
+        }
+    }
+
+}
