@@ -70,7 +70,7 @@ pipeline {
                 artifacts: 'playwright-report/**, test-results/**',
                 allowEmptyArchive: true
             )
-
+            echo "CLICK HERE TO VIEW PLAYWRIGHT HTML REPORT: ${env.BUILD_URL}artifact/playwright-report/index.html"
             echo 'Regression pipeline execution completed'
         }
         }
