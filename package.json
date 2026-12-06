@@ -17,7 +17,9 @@
   "author": "Satish Tanpure",
   "type": "module",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+     "test": "playwright test"
+  },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
