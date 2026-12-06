@@ -8,8 +8,8 @@ pipeline {
                 echo 'Checking Git version'
                 bat 'git --version'
 
-                echo 'Checking TypeScript version'
-                bat 'npx tsc --version'
+                // echo 'Checking TypeScript version'
+                // bat 'npx tsc --version'
 
                 echo 'Checking Node.js version'
                 bat 'node --version'
