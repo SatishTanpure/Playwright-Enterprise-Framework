@@ -8,20 +8,11 @@ pipeline {
                 echo 'Checking Git version'
                 bat 'git --version'
 
-                // echo 'Checking TypeScript version'
-                // bat 'npx tsc --version'
-
                 echo 'Checking Node.js version'
                 bat 'node --version'
 
                 echo 'Checking npm version'
                 bat 'npm --version'
-
-                echo 'Checking Playwright version'
-                bat 'npx playwright --version'
-
-                echo 'Checking installed browsers'
-                bat 'npx playwright install --list'
             }
         }
 
@@ -30,10 +21,19 @@ pipeline {
                 echo 'Installing project dependencies'
                 bat 'npm ci'
 
+                echo 'Checking TypeScript version'
+                bat 'npx tsc --version'
+
+                echo 'Checking Playwright version'
+                bat 'npx playwright --version'
+
                 echo 'Installing Playwright Chromium browser'
                 bat 'npx playwright install chromium'
 
-                echo 'Project dependencies and Chromium installation completed'
+                echo 'Checking installed browsers'
+                bat 'npx playwright install --list'
+
+                echo 'Project dependencies and browser installation completed'
             }
         }
 
@@ -55,7 +55,6 @@ pipeline {
         }
     }
         post {
-
         success {
             echo 'SUCCESS: Playwright regression suite passed'
         }
@@ -74,6 +73,5 @@ pipeline {
 
             echo 'Regression pipeline execution completed'
         }
-
-    }
+        }
 }
