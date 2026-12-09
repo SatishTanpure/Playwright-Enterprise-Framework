@@ -1,36 +1,23 @@
-import { Page, Locator } from '@playwright/test'
+import { Page, Locator, expect } from '@playwright/test'
 import { BasePage } from '../base/BasePage.ts'
 
 export class DashboardPage extends BasePage {
 
-    readonly dashboardPage: Locator;
-    readonly pageHeader: Locator;
-    readonly sideMenu: Locator;
-    readonly aboutUserLink: Locator;
-    readonly aboutPopup: Locator;
-    readonly aboutHeading: Locator;
+    readonly dashboardButton: Locator;
+    readonly welcomeMessage: Locator;
+    readonly cardsWidget: Locator;
 
     constructor(page: Page) {
         super(page);
-
-        this.dashboardPage = page.locator('.');
-        this.pageHeader = page.getByRole('heading', { name: 'Welcome to your practice lab' });
-        this.userProfile = page.locator('.oxd-userdropdown-tab');
-        this.aboutUserLink = page.getByRole('menuitem', { name: 'About' });
-        this.sideMenu = page.locator('.oxd-sidepanel');
-        this.aboutPopup = page.locator('.oxd-dialog-sheet');
-        this.aboutHeading = this.aboutPopup.getByRole('heading', {name: 'About'});
+        this.dashboardButton = page.getByRole("button", { name: "Dashboard" })
+        this.welcomeMessage = page.getByRole("heading", { name: "Welcome to your practice lab" })
+        this.cardsWidget = page.locator("div.stat-card");
     }
 
-    async openUserProfile(): Promise<void> {
-        await this.userProfile.click();
-    }
-
-    async clickAboutUser(): Promise<void> {
-        await this.aboutUserLink.click();
-    }
-
-    async closeAboutPopup(): Promise<void> {
-    await this.page.getByRole('button', { name: 'Close' }).click();
-}
+        async ValidateDashboardPage(){
+              await expect(this.dashboardButton).toBeVisible();
+              await expect(this.welcomeMessage).toHaveText('Welcome to your practice lab');
+              await expect(this.cardsWidget).toHaveCount(3);
+        }
+   
 }
